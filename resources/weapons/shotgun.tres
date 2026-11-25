@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://mwruup0r3pgo"]
+
+[ext_resource type="Script" uid="uid://b22vvfr3qwltp" path="res://resources/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shotgun"
+display_name = "Shotgun"
+model_node = &"shotgun"
+reload_mode = 1
+automatic = true
+fire_interval = 1.0
+camera_shake = 0.35
+sound_folder = "shotgun/"
+fire_sounds = PackedStringArray("shotgun/shotgun_fire")
+dryfire_sound = "Shotgun/shotgun_dryfire"
+reload_sounds = PackedStringArray("Shotgun/shotgun_reload_shell", "Shotgun/shotgun_reload_0", "Shotgun/shotgun_reload_1")
+magazine_size = 6
+starting_magazine = 6
+starting_reserve = 130
+pellet_count = 5
+range = 250.0
+vertical_spread = 4.0
+horizontal_spread = 4.0
+damage_range = Vector2i(5, 15)
+weapon_animations = {
+"fire": "Shotgun/fire",
+"idle": "Shotgun/idle",
+"reload_end": "Shotgun/reload_end",
+"reload_step": "Shotgun/reload_step"
+}
+arms_animations = {
+"draw": "Shotgun/arms_draw",
+"fire": "Shotgun/arms_fire",
+"idle": "Shotgun/arms_breathing",
+"reload_end": "Shotgun/arms_reload_end",
+"reload_start": "Shotgun/arms_reload_start",
+"reload_step": "Shotgun/arms_reload_step"
+}
+movement_animations = {
+"crouch_walk": "Shotgun/crouch_walk",
+"idle": "Shotgun/idle",
+"run": "Shotgun/run",
+"walk": "Shotgun/walk"
+}

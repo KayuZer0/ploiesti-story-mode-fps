@@ -1,0 +1,5 @@
+1. [x] Allow faster weapon switching with a queue
+2. [x] Fix the dryfire sound playing every frame when out of ammo
+3. [ ] Make controller controls work + sprint/crouch toggle
+4. [ ] Shooting mechanic
+5. [ ] Melee & throwable weapons

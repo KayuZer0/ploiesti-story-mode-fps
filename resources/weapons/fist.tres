@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cioanvf8r7xbi"]
+
+[ext_resource type="Script" uid="uid://b22vvfr3qwltp" path="res://resources/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fist"
+display_name = "Fist"
+weapon_type = 0
+fire_interval = 0.25
+camera_shake = 0.0
+fire_sounds = null
+reload_sounds = null
+range = 10.0
+damage_range = Vector2i(10, 15)
+arms_animations = {
+"crouch_idle": "Pistol/arms_breathing_crouching",
+"crouch_walk": "Pistol/arms_walk_crouching",
+"idle": "Pistol/arms_breathing",
+"run": "Pistol/arms_run",
+"walk": "Pistol/arms_walk"
+}

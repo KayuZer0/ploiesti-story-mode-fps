@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cgg1qno53jxe1"]
+
+[ext_resource type="Script" uid="uid://b22vvfr3qwltp" path="res://resources/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pistol"
+display_name = "Pistol"
+model_node = &"pistol"
+fire_interval = 0.15
+camera_shake = 0.2
+sound_folder = "pistol/"
+fire_sounds = PackedStringArray("pistol/pistol_fire")
+dryfire_sound = "pistol/pistol_dryfire"
+reload_sounds = PackedStringArray("pistol/pistol_reload_0", "pistol/pistol_reload_1", "pistol/pistol_reload_2", "pistol/pistol_reload_3")
+magazine_size = 15
+starting_magazine = 15
+starting_reserve = 130
+reload_duration = 1.5
+range = 200.0
+vertical_spread = 3.0
+horizontal_spread = 4.0
+damage_range = Vector2i(10, 25)
+weapon_animations = {
+"empty": "Pistol/empty",
+"fire": "Pistol/fire",
+"idle": "Pistol/idle",
+"reload": "Pistol/reload"
+}
+arms_animations = {
+"draw": "Pistol/arms_draw",
+"fire": "Pistol/arms_fire",
+"idle": "Pistol/arms_breathing",
+"reload": "Pistol/arms_reload"
+}
+movement_animations = {
+"crouch_walk": "Pistol/crouch_walk",
+"idle": "Pistol/idle",
+"run": "Pistol/run",
+"walk": "Pistol/walk"
+}

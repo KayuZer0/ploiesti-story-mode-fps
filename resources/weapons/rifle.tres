@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://lfukqdu7thgt"]
+
+[ext_resource type="Script" uid="uid://b22vvfr3qwltp" path="res://resources/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rifle"
+display_name = "AK47"
+model_node = &"ak47"
+automatic = true
+camera_shake = 0.15
+sound_folder = "rifle/"
+fire_sounds = PackedStringArray("rifle/rifle_fire")
+dryfire_sound = "rifle/rifle_dryfire"
+reload_sounds = PackedStringArray("rifle/rifle_reload_0", "rifle/rifle_reload_1", "rifle/rifle_reload_2")
+magazine_size = 30
+starting_magazine = 30
+starting_reserve = 130
+reload_duration = 2.6
+range = 250.0
+vertical_spread = 3.0
+horizontal_spread = 3.0
+damage_range = Vector2i(10, 15)
+weapon_animations = {
+"fire": "AK47/fire",
+"idle": "AK47/idle",
+"reload": "AK47/reload",
+"reload2": "AK47/reload2",
+"reload_full": "AK47/reload_full"
+}
+arms_animations = {
+"draw": "AK47/hands_draw",
+"fire": "AK47/hands_shoot",
+"idle": "AK47/hands_idle",
+"reload": "AK47/hands_reload",
+"reload2": "AK47/hands_reload_2",
+"reload_full": "AK47/hands_reload_full",
+"run": "AK47/hands_run",
+"walk": "AK47/hands_walk"
+}
+movement_animations = {
+"crouch_walk": "Rifle/crouch_walk",
+"idle": "Rifle/idle",
+"run": "Rifle/run",
+"walk": "Rifle/walk"
+}

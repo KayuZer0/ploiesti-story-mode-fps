@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://qm3itpleto6i"]
+
+[ext_resource type="PackedScene" uid="uid://t8g8qypmcqxf" path="res://scenes/player.tscn" id="1_kyfjp"]
+[ext_resource type="Texture2D" uid="uid://bhe248sxoba34" path="res://sprites/crosshair.png" id="2_amxg5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vcg8s"]
+size = Vector3(14.705, 0.41, 15.91)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kyfjp"]
+size = Vector3(16.160706, 0.58239746, 15.521606)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kyfjp"]
+
+[sub_resource type="Sky" id="Sky_amxg5"]
+sky_material = SubResource("ProceduralSkyMaterial_kyfjp")
+
+[sub_resource type="Environment" id="Environment_kyfjp"]
+background_mode = 2
+sky = SubResource("Sky_amxg5")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="Test World" type="Node3D" unique_id=1090745506]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=853540136]
+
+[node name="Floor" type="MeshInstance3D" parent="StaticBody3D" unique_id=1025894716]
+mesh = SubResource("BoxMesh_vcg8s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=802286630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37387085, -0.20880127, 0.062561035)
+shape = SubResource("BoxShape3D_kyfjp")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=993375258]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -6.8408775, 0, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1388413750]
+mesh = SubResource("BoxMesh_vcg8s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1928237067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37387085, -0.20880127, 0.062561035)
+shape = SubResource("BoxShape3D_kyfjp")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1845702409]
+environment = SubResource("Environment_kyfjp")
+
+[node name="Player" parent="." unique_id=1670947966 instance=ExtResource("1_kyfjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=135053696]
+
+[node name="Gun" type="Label" parent="CanvasLayer" unique_id=21512567]
+offset_right = 384.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 64
+text = "GUN: "
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1388046254]
+custom_maximum_size = Vector2(75, 75)
+anchors_preset = -1
+anchor_left = 0.48000002
+anchor_top = 0.46500003
+anchor_right = 0.52000004
+anchor_bottom = 0.535
+offset_left = 18.399963
+offset_top = 17.799957
+offset_right = -18.400085
+offset_bottom = -17.800049
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_amxg5")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=464197362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6326222, 2.5693593)
