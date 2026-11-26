@@ -2,24 +2,23 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgcyjemmqyo5e"
-path.s3tc="res://.godot/imported/hands_0.png-26aab67defdf8805ae20f74bfc5f1a1a.s3tc.ctex"
+uid="uid://w17ik5g2cvq7"
+path="res://.godot/imported/hands_0.png-26aab67defdf8805ae20f74bfc5f1a1a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
-"md5": "48553ea558efbd32eef77cd985fcb730"
+"md5": "5924ed83f4aba0e49030dd7ac068341e"
 }
 
 [deps]
 
 source_file="res://models/hands_0.png"
-dest_files=["res://.godot/imported/hands_0.png-26aab67defdf8805ae20f74bfc5f1a1a.s3tc.ctex"]
+dest_files=["res://.godot/imported/hands_0.png-26aab67defdf8805ae20f74bfc5f1a1a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -41,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

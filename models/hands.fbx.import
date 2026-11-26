@@ -40,8 +40,168 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"materials": {
+"Arms": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/angel_arms/arms_robot.tres",
+"use_external/path": "res://models/angel_arms/arms_robot.tres"
+}
+},
 "nodes": {
-"PATH:Hands/Skeleton3D/arms": {
+"PATH:Hands/Skeleton3D/Elbow_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Elbow_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Index_01_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Index_01_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Index_02_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Index_02_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Index_03_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Index_03_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Index_Knuckle_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Index_Knuckle_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/LowerArm_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/LowerArm_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Middle_01_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Middle_01_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Middle_02_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Middle_02_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Middle_03_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Middle_03_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Middle_Knuckle_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Middle_Knuckle_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Palm_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Palm_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Pinky_01_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Pinky_01_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Pinky_02_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Pinky_02_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Pinky_03_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Pinky_03_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Pinky_Knuckle_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Pinky_Knuckle_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Ring_01_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Ring_01_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Ring_02_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Ring_02_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Ring_03_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Ring_03_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Ring_Knuckle_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Ring_Knuckle_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Thumb_01_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Thumb_01_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Thumb_02_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Thumb_02_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Thumb_Base_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/Thumb_Base_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/UpperArm_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/UpperArm_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/WristBall_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/WristBall_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/WristKnob_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/WristKnob_R": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/WristSocket_L": {
+"mesh_instance/layers": 2
+},
+"PATH:Hands/Skeleton3D/WristSocket_R": {
 "mesh_instance/layers": 2
 }
 }

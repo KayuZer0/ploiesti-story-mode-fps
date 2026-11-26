@@ -433,7 +433,7 @@ func Reload(gunID: StringName) -> void:
 	
 	match weaponData.reload_mode:
 		WeaponData.ReloadModes.MAGAZINE:
-			var reloadRole := "reload2" if int(weaponState.get("mag", 0)) > 0 else "reload_full"
+			var reloadRole := "reload" if int(weaponState.get("mag", 0)) > 0 else "reload_full"
 			var reloadAnimationDuration: float = maxf(
 				_GetAnimationDuration(GunAnimPlayer, str(weaponData.weapon_animations.get(reloadRole, ""))),
 				_GetAnimationDuration(ArmsAnimPlayer, str(weaponData.arms_animations.get(reloadRole, "")))
