@@ -6,10 +6,8 @@ const LOCOMOTION_ROLES: Array[StringName] = [&"idle", &"walk", &"run", &"crouch_
 
 @onready var Player: CharacterBody3D = get_parent() as CharacterBody3D
 @onready var PlayerCamera: Camera3D = Player.get_node_or_null("Head/Camera") as Camera3D
-@onready var Arms : Node3D = Player.get_node_or_null("Head/Camera/Viewport Container/Viewport/Arms") as Node3D
-@onready var GunAttachment: BoneAttachment3D = Player.get_node_or_null("Head/Camera/Viewport Container/Viewport/Arms/Hands/Skeleton3D/GunAttachment") as BoneAttachment3D
-@onready var ArmsAnimPlayer: AnimationPlayer = Player.get_node_or_null("Head/Camera/Viewport Container/Viewport/Arms/AnimationPlayer") as AnimationPlayer
-@onready var GunAnimPlayer: AnimationPlayer
+@onready var Guns: Node3D = Player.get_node_or_null("Head/Camera/Viewport Container/Viewport/Guns") as Node3D
+var GunAnimPlayer: AnimationPlayer
 @onready var ShootRay : RayCast3D = Player.get_node_or_null("Head/ShootRay") as RayCast3D
 
 var weapon_definitions: Dictionary = {}
@@ -35,14 +33,11 @@ func _ready() -> void:
 		push_error("Gun Controller has no equipped weapons.")
 		return
 
-	if Arms == null:
-		push_error("Gun controller could not find player Arms component.")
-		return
-	if GunAttachment == null:
-		push_error("Gun Controller could not find the player's GunAttachment.")
+	if Guns == null:
+		push_error("Gun Controller could not find the player's Guns node.")
 		return
 
-	for gun in GunAttachment.get_children():
+	for gun in Guns.get_children():
 		if gun is Node3D:
 			gun.hide()
 
@@ -61,13 +56,11 @@ func _ready() -> void:
 	if currentGunModel != null:
 		currentGunModel.show()
 
-	if ArmsAnimPlayer == null:
-		push_error("Gun Controller could not find the arms AnimationPlayer.")
-		return
-	ArmsAnimPlayer.animation_finished.connect(_OnArmsAnimationFinished)
-
-	GunAnimPlayer = _GetGunAnimationPlayer(current_weapon_id)
-	PlaySyncAnims(current_weapon_id, "idle")
+	_SetCurrentGunAnimationPlayer(current_weapon_id)
+	if GunAnimPlayer == null:
+		push_warning("Current weapon has no AnimationPlayer; its animations will be skipped.")
+	else:
+		_ResumeLocomotion(0.0)
 
 func PrepareEquippedWeapons() -> void:
 	var equippedIDs: Array[StringName] = []
@@ -105,8 +98,8 @@ func SetWeapon(gunID: StringName) -> void:
 		return
 	if gunID == current_weapon_id:
 		return
-	if GunAttachment == null:
-		push_error("Cannot switch weapons because GunAttachment is missing.")
+	if Guns == null:
+		push_error("Cannot switch weapons because the Guns node is missing.")
 		return
 
 	var currentWeapon: WeaponData = GetWeaponData(current_weapon_id)
@@ -125,9 +118,9 @@ func SetWeapon(gunID: StringName) -> void:
 
 	SwitchDelay()
 
-	var drawAnimation: String = str(nextWeapon.arms_animations.get("draw", ""))
-	var canPlaySwitchAnims := not drawAnimation.is_empty()
-	canPlaySwitchAnims = canPlaySwitchAnims and ArmsAnimPlayer.has_animation(drawAnimation)
+	var nextAnimPlayer: AnimationPlayer = _GetGunAnimationPlayer(gunID)
+	var drawAnimation: String = str(nextWeapon.weapon_animations.get("draw", ""))
+	var canPlayDraw := not drawAnimation.is_empty() and nextAnimPlayer != null and nextAnimPlayer.has_animation(drawAnimation)
 
 	if currentGunModel != null:
 		currentGunModel.hide()
@@ -135,11 +128,14 @@ func SetWeapon(gunID: StringName) -> void:
 		nextGunModel.show()
 
 	current_weapon_id = gunID
-	GunAnimPlayer = _GetGunAnimationPlayer(gunID)
-	if canPlaySwitchAnims:
-		await PlayArmAnimation(drawAnimation)
-
-	_PlayGunAnimation(gunID, "idle")
+	_SetCurrentGunAnimationPlayer(gunID)
+	if canPlayDraw:
+		_PlayWeaponAnimation(gunID, "draw")
+		var drawDuration := _GetAnimationDuration(GunAnimPlayer, drawAnimation)
+		if drawDuration > 0.0:
+			await get_tree().create_timer(drawDuration).timeout
+	else:
+		_PlayWeaponAnimation(gunID, "idle")
 	_ResumeLocomotion(0.15)
 
 func SwitchDelay():
@@ -151,9 +147,9 @@ func SwitchDelay():
 
 func _GetGunModel(gunID: StringName) -> Node3D:
 	var weaponData: WeaponData = GetWeaponData(gunID)
-	if weaponData == null or GunAttachment == null or weaponData.model_node.is_empty():
+	if weaponData == null or Guns == null or weaponData.model_node.is_empty():
 		return null
-	return GunAttachment.get_node_or_null(NodePath(weaponData.model_node)) as Node3D
+	return Guns.get_node_or_null(NodePath(weaponData.model_node)) as Node3D
 
 func _GetGunAnimationPlayer(gunID: StringName) -> AnimationPlayer:
 	var gunModel: Node3D = _GetGunModel(gunID)
@@ -161,28 +157,32 @@ func _GetGunAnimationPlayer(gunID: StringName) -> AnimationPlayer:
 		return null
 	return gunModel.get_node_or_null("AnimationPlayer") as AnimationPlayer
 
-func PlayArmAnimation(animationName: String) -> void:
-	if ArmsAnimPlayer == null or animationName.is_empty() or not ArmsAnimPlayer.has_animation(animationName):
+func _SetCurrentGunAnimationPlayer(gunID: StringName) -> void:
+	var nextPlayer := _GetGunAnimationPlayer(gunID)
+	if GunAnimPlayer == nextPlayer:
 		return
 
-	ArmsAnimPlayer.stop(true)
-	ArmsAnimPlayer.play(animationName)
-	await ArmsAnimPlayer.animation_finished
+	if GunAnimPlayer != null and GunAnimPlayer.animation_finished.is_connected(_OnWeaponAnimationFinished):
+		GunAnimPlayer.animation_finished.disconnect(_OnWeaponAnimationFinished)
+
+	GunAnimPlayer = nextPlayer
+	if GunAnimPlayer != null and not GunAnimPlayer.animation_finished.is_connected(_OnWeaponAnimationFinished):
+		GunAnimPlayer.animation_finished.connect(_OnWeaponAnimationFinished)
 
 func PlayMovementAnimation(movement: StringName) -> void:
 	locomotion_key = movement
-	if _IsArmsBusy():
+	if _IsWeaponBusy():
 		return
 	_ResumeLocomotion(0.15)
 
-# Reload, fire, and draw own the arms until they finish. Walking only stores
-# the clip to play afterwards, so it cannot replace the action mid-way.
-func _IsArmsBusy() -> bool:
+# Action clips own the current weapon player until they finish. Movement only
+# updates the requested locomotion clip while an action is active.
+func _IsWeaponBusy() -> bool:
 	if _IsReloading():
 		return true
-	if ArmsAnimPlayer == null or not ArmsAnimPlayer.is_playing():
+	if GunAnimPlayer == null or not GunAnimPlayer.is_playing():
 		return false
-	var current := str(ArmsAnimPlayer.current_animation)
+	var current := str(GunAnimPlayer.current_animation)
 	return not current.is_empty() and not _IsLocomotionClip(current)
 
 func _IsReloading() -> bool:
@@ -193,33 +193,34 @@ func _IsLocomotionClip(animationName: String) -> bool:
 	if weaponData == null:
 		return false
 	for role: StringName in LOCOMOTION_ROLES:
-		var clip := str(weaponData.arms_animations.get(role, ""))
+		var clip := str(weaponData.weapon_animations.get(role, ""))
 		if not clip.is_empty() and clip == animationName:
 			return true
 	return false
 
 func _ResumeLocomotion(blend: float = 0.15) -> void:
-	if ArmsAnimPlayer == null or _IsReloading():
+	if GunAnimPlayer == null or _IsReloading():
 		return
 	var weaponData := GetWeaponData(current_weapon_id)
 	if weaponData == null:
 		return
-	var clip := str(weaponData.arms_animations.get(locomotion_key, ""))
-	if clip.is_empty() or not ArmsAnimPlayer.has_animation(clip):
+	var clip := str(weaponData.weapon_animations.get(locomotion_key, ""))
+	if clip.is_empty() or not GunAnimPlayer.has_animation(clip):
 		return
-	if ArmsAnimPlayer.is_playing() and str(ArmsAnimPlayer.current_animation) == clip:
+	if GunAnimPlayer.is_playing() and str(GunAnimPlayer.current_animation) == clip:
 		return
-	ArmsAnimPlayer.play(clip, blend)
+	_PlayWeaponAnimation(current_weapon_id, str(locomotion_key), blend)
 
-func _PlayGunAnimation(gunID: StringName, animationRole: String, blend: float = 0.0) -> void:
+func _PlayWeaponAnimation(gunID: StringName, animationRole: String, blend: float = 0.0) -> bool:
 	var weaponData := GetWeaponData(gunID)
 	if weaponData == null or GunAnimPlayer == null:
-		return
-	var gunAnimation := str(weaponData.weapon_animations.get(animationRole, ""))
-	if gunAnimation.is_empty() or not GunAnimPlayer.has_animation(gunAnimation):
-		return
+		return false
+	var animation := str(weaponData.weapon_animations.get(animationRole, ""))
+	if animation.is_empty() or not GunAnimPlayer.has_animation(animation):
+		return false
 	GunAnimPlayer.stop(true)
-	GunAnimPlayer.play(gunAnimation, blend)
+	GunAnimPlayer.play(animation, blend)
+	return true
 
 func Shoot() -> void:
 	var weaponData: WeaponData = GetWeaponData(current_weapon_id)
@@ -254,7 +255,7 @@ func Shoot() -> void:
 	if PlayerCamera != null:
 		PlayerCamera.Shake(weaponData.camera_shake)
 
-	PlaySyncAnims(current_weapon_id, "fire")
+	_PlayWeaponAnimation(current_weapon_id, "fire")
 
 	match weaponData.weapon_type:
 		WeaponData.WeaponType.HITSCAN:
@@ -420,7 +421,7 @@ func Reload(gunID: StringName) -> void:
 
 	var weaponData: WeaponData = GetWeaponData(gunID)
 	var weaponState: Dictionary = GetWeaponState(gunID)
-	
+
 	if weaponData == null or weaponData.magazine_size <= 0 or weaponState.is_empty():
 		return
 	if weaponState.get("is_reloading", false):
@@ -430,20 +431,17 @@ func Reload(gunID: StringName) -> void:
 
 	weaponState["is_reloading"] = true
 	canSwitch = false
-	
+
 	match weaponData.reload_mode:
 		WeaponData.ReloadModes.MAGAZINE:
 			var reloadRole := "reload" if int(weaponState.get("mag", 0)) > 0 else "reload_full"
-			var reloadAnimationDuration: float = maxf(
-				_GetAnimationDuration(GunAnimPlayer, str(weaponData.weapon_animations.get(reloadRole, ""))),
-				_GetAnimationDuration(ArmsAnimPlayer, str(weaponData.arms_animations.get(reloadRole, "")))
-			)
-			var reloadWaitTime: float = maxf(weaponData.reload_duration, reloadAnimationDuration)
+			var reloadAnimation := str(weaponData.weapon_animations.get(reloadRole, ""))
+			var reloadAnimationDuration := _GetAnimationDuration(GunAnimPlayer, reloadAnimation)
+			var reloadWaitTime := maxf(weaponData.reload_duration, reloadAnimationDuration)
 			if reloadAnimationDuration > 0.0:
 				reloadWaitTime += 0.05
-			
-			PlaySyncAnims(gunID, reloadRole)
-			
+
+			_PlayWeaponAnimation(gunID, reloadRole)
 			await get_tree().create_timer(maxf(0.0, reloadWaitTime)).timeout
 
 			if not is_inside_tree():
@@ -456,51 +454,64 @@ func Reload(gunID: StringName) -> void:
 			weaponState["is_reloading"] = false
 			canSwitch = true
 			_ResumeLocomotion(0.15)
-		WeaponData.ReloadModes.SINGLE:
-			var wpReloadStep = weaponData.weapon_animations.get("reload_step")
-			var wpReloadEnd = weaponData.weapon_animations.get("reload_end")
-			var armReloadStart = weaponData.arms_animations.get("reload_start")
-			var armReloadStep = weaponData.arms_animations.get("reload_step")
-			var armReloadEnd = weaponData.arms_animations.get("reload_end")
-			
-			if wpReloadStep == null or wpReloadEnd == null or armReloadStart == null or armReloadStep == null or armReloadEnd == null:
-				weaponState["is_reloading"] = false
-				canSwitch = true
-				return
-			if ArmsAnimPlayer == null or not ArmsAnimPlayer.has_animation(armReloadStart) or not ArmsAnimPlayer.has_animation(armReloadStep) or not ArmsAnimPlayer.has_animation(armReloadEnd):
-				weaponState["is_reloading"] = false
-				canSwitch = true
-				return
-			
-			ArmsAnimPlayer.stop()
-			ArmsAnimPlayer.play(armReloadStart)
-			await ArmsAnimPlayer.animation_finished
-			ReloadShell(gunID)
 
-func ReloadShell(gunID: StringName):
+		WeaponData.ReloadModes.SINGLE:
+			var reloadStep := str(weaponData.weapon_animations.get("reload_step", ""))
+			var reloadEnd := str(weaponData.weapon_animations.get("reload_end", ""))
+			if GunAnimPlayer == null or reloadStep.is_empty() or reloadEnd.is_empty() or not GunAnimPlayer.has_animation(reloadStep) or not GunAnimPlayer.has_animation(reloadEnd):
+				weaponState["is_reloading"] = false
+				canSwitch = true
+				return
+
+			var reloadStart := str(weaponData.weapon_animations.get("reload_start", ""))
+			if not reloadStart.is_empty() and GunAnimPlayer.has_animation(reloadStart):
+				_PlayWeaponAnimation(gunID, "reload_start")
+				var startDuration := _GetAnimationDuration(GunAnimPlayer, reloadStart)
+				if startDuration > 0.0:
+					await get_tree().create_timer(startDuration).timeout
+
+			if not is_inside_tree():
+				return
+			await ReloadShell(gunID)
+
+func ReloadShell(gunID: StringName) -> void:
 	var weaponData: WeaponData = GetWeaponData(gunID)
 	var weaponState: Dictionary = GetWeaponState(gunID)
-	
-	var wpReloadStep = weaponData.weapon_animations.get("reload_step")
-	var wpReloadEnd = weaponData.weapon_animations.get("reload_end")
-	
-	var armReloadStep = weaponData.arms_animations.get("reload_step")
-	var armReloadEnd = weaponData.arms_animations.get("reload_end")
-	
-	if int(weaponState.get("mag", 0)) >= weaponData.magazine_size:
-		PlaySyncAnims(gunID, "reload_end")
-		var animDuration = maxf(GunAnimPlayer.get_animation(wpReloadEnd).length, ArmsAnimPlayer.get_animation(armReloadEnd).length)
-		await get_tree().create_timer(animDuration).timeout
+	if weaponData == null or weaponState.is_empty():
+		return
+
+	var mag := int(weaponState.get("mag", 0))
+	var reserve := int(weaponState.get("reserve", 0))
+	if mag >= weaponData.magazine_size or reserve <= 0:
+		var reloadEnd := str(weaponData.weapon_animations.get("reload_end", ""))
+		if not reloadEnd.is_empty() and GunAnimPlayer != null and GunAnimPlayer.has_animation(reloadEnd):
+			_PlayWeaponAnimation(gunID, "reload_end")
+			var endDuration := _GetAnimationDuration(GunAnimPlayer, reloadEnd)
+			if endDuration > 0.0:
+				await get_tree().create_timer(endDuration).timeout
+		if not is_inside_tree():
+			return
 		weaponState["is_reloading"] = false
 		canSwitch = true
 		_ResumeLocomotion(0.15)
-	else:
-		PlaySyncAnims(gunID, "reload_step")
-		weaponState.mag += 1
-		weaponState.reserve -= 1
-		var animDuration = maxf(GunAnimPlayer.get_animation(wpReloadStep).length, ArmsAnimPlayer.get_animation(armReloadStep).length)
-		await get_tree().create_timer(animDuration).timeout
-		ReloadShell(gunID)
+		return
+
+	var reloadStep := str(weaponData.weapon_animations.get("reload_step", ""))
+	if reloadStep.is_empty() or GunAnimPlayer == null or not GunAnimPlayer.has_animation(reloadStep):
+		weaponState["is_reloading"] = false
+		canSwitch = true
+		_ResumeLocomotion(0.15)
+		return
+
+	_PlayWeaponAnimation(gunID, "reload_step")
+	weaponState["mag"] = mag + 1
+	weaponState["reserve"] = reserve - 1
+	var stepDuration := _GetAnimationDuration(GunAnimPlayer, reloadStep)
+	if stepDuration > 0.0:
+		await get_tree().create_timer(stepDuration).timeout
+	if not is_inside_tree():
+		return
+	await ReloadShell(gunID)
 
 func _GetAnimationDuration(animationPlayer: AnimationPlayer, animationName: String) -> float:
 	if animationPlayer == null or animationName.is_empty() or not animationPlayer.has_animation(animationName):
@@ -514,23 +525,7 @@ func _GetAnimationDuration(animationPlayer: AnimationPlayer, animationName: Stri
 		return 0.0
 	return animation.length / playbackSpeed
 
-func PlaySyncAnims(gunID: StringName, animationRole: String, blend: float = 0.0) -> void:
-	var weaponData: WeaponData = GetWeaponData(gunID)
-	if weaponData == null:
-		return
-
-	var gunAnimation: String = str(weaponData.weapon_animations.get(animationRole, ""))
-	if GunAnimPlayer != null and not gunAnimation.is_empty() and GunAnimPlayer.has_animation(gunAnimation):
-		GunAnimPlayer.stop(true)
-		GunAnimPlayer.play(gunAnimation, blend)
-
-	var armsAnimation: String = str(weaponData.arms_animations.get(animationRole, ""))
-	if ArmsAnimPlayer != null and not armsAnimation.is_empty() and ArmsAnimPlayer.has_animation(armsAnimation):
-		if str(ArmsAnimPlayer.current_animation) == armsAnimation and ArmsAnimPlayer.is_playing():
-			ArmsAnimPlayer.stop(true)
-		ArmsAnimPlayer.play(armsAnimation, blend)
-
-func _OnArmsAnimationFinished(animationName: StringName) -> void:
+func _OnWeaponAnimationFinished(animationName: StringName) -> void:
 	if _IsReloading() or _IsLocomotionClip(str(animationName)):
 		return
 	_ResumeLocomotion(0.15)
@@ -539,7 +534,7 @@ func CheckEmptyMag(gunID: StringName) -> void:
 	var weaponData: WeaponData = GetWeaponData(gunID)
 	var weaponState: Dictionary = GetWeaponState(gunID)
 	if weaponData != null and weaponData.magazine_size > 0 and int(weaponState.get("mag", 0)) <= 0:
-		PlaySyncAnims(gunID, "empty")
+		_PlayWeaponAnimation(gunID, "empty")
 
 func Anim_PlaySound(sound: String) -> void:
 	var weaponData: WeaponData = GetWeaponData(current_weapon_id)

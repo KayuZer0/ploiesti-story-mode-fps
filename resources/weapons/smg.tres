@@ -27,15 +27,3 @@ weapon_animations = {
 "idle": "SMG_01_Armature|idle",
 "reload": "SMG/reload"
 }
-arms_animations = {
-"draw": "SMG/arms_draw",
-"fire": "SMG/arms_fire",
-"idle": "SMG/arms_breathing",
-"reload": "SMG/arms_reload"
-}
-movement_animations = {
-"crouch_walk": "SMG/crouch_walk",
-"idle": "SMG/idle",
-"run": "SMG/run",
-"walk": "SMG/walk"
-}

@@ -13,10 +13,3 @@ fire_sounds = null
 reload_sounds = null
 range = 10.0
 damage_range = Vector2i(10, 15)
-arms_animations = {
-"crouch_idle": "Pistol/arms_breathing_crouching",
-"crouch_walk": "Pistol/arms_walk_crouching",
-"idle": "Pistol/arms_breathing",
-"run": "Pistol/arms_run",
-"walk": "Pistol/arms_walk"
-}

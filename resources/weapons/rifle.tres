@@ -22,25 +22,12 @@ vertical_spread = 3.0
 horizontal_spread = 3.0
 damage_range = Vector2i(10, 15)
 weapon_animations = {
-"fire": "AK47/fire",
+"draw": "AK47/draw",
+"fire": "AK47/shoot",
 "idle": "AK47/idle",
 "reload": "AK47/reload",
 "reload2": "AK47/reload2",
-"reload_full": "AK47/reload_full"
-}
-arms_animations = {
-"draw": "AK47/hands_draw",
-"fire": "AK47/hands_shoot",
-"idle": "AK47/hands_idle",
-"reload": "AK47/hands_reload",
-"reload2": "AK47/hands_reload_2",
-"reload_full": "AK47/hands_reload_full",
-"run": "AK47/hands_run",
-"walk": "AK47/hands_walk"
-}
-movement_animations = {
-"crouch_walk": "Rifle/crouch_walk",
-"idle": "Rifle/idle",
-"run": "Rifle/run",
-"walk": "Rifle/walk"
+"reload_full": "AK47/reload_full",
+"run": "AK47/run",
+"walk": "AK47/walk"
 }

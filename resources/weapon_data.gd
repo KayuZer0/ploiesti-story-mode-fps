@@ -41,5 +41,3 @@ enum ReloadModes {
 
 @export_group("Animations")
 @export var weapon_animations: Dictionary = {}
-@export var arms_animations: Dictionary = {}
-@export var movement_animations: Dictionary = {}

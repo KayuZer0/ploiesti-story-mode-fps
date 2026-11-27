@@ -6,7 +6,7 @@ extends CharacterBody3D
 
 @onready var Camera: Camera3D = $Head/Camera
 @onready var ViewmodelCamera: Camera3D = $"Head/Camera/Viewport Container/Viewport/Viewmodel Camera"
-@onready var Arms: Node3D = $"Head/Camera/Viewport Container/Viewport/Arms"
+@onready var Viewmodel: Node3D = $"Head/Camera/Viewport Container/Viewport/Guns"
 @onready var Head: Node3D = $Head
 @onready var CollisionShape: CollisionShape3D = $CollisionShape3D
 @onready var GunController: Node = $"Gun Controller"
@@ -58,7 +58,7 @@ const SWAY_MAX_ROLL_DEG := 3.2
 const SWAY_MAX_POSITION := 0.012
 const SWAY_ATTACK_OMEGA := 16.0
 
-var _arms_rest := Transform3D.IDENTITY
+var _viewmodel_rest := Transform3D.IDENTITY
 var _sway_yaw_deg := 0.0
 var _sway_pitch_deg := 0.0
 var _sway_yaw_vel := 0.0
@@ -70,8 +70,8 @@ var _sway_strafe_shift_vel := 0.0
 var _look_delta_frame := Vector2.ZERO
 
 func _ready() -> void:
-	if Arms != null:
-		_arms_rest = Arms.transform
+	if Viewmodel != null:
+		_viewmodel_rest = Viewmodel.transform
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	if GunLabel == null:
 		push_warning("Player HUD label 'Gun' was not found; weapon text will be hidden.")
@@ -236,7 +236,7 @@ func RotateCamera(look_delta: Vector2) -> void:
 # Positive look x looks right and positive look y looks down. sway_look is degrees
 # of lag per degree/second of look. The spring eases out when the look stops.
 func _apply_weapon_sway(delta: float) -> void:
-	if Arms == null:
+	if Viewmodel == null:
 		_look_delta_frame = Vector2.ZERO
 		return
 
@@ -274,7 +274,7 @@ func _apply_weapon_sway(delta: float) -> void:
 		deg_to_rad(-_sway_yaw_deg),
 		deg_to_rad(roll_deg)
 	))
-	Arms.transform = Transform3D(sway_basis * _arms_rest.basis, _arms_rest.origin + offset)
+	Viewmodel.transform = Transform3D(sway_basis * _viewmodel_rest.basis, _viewmodel_rest.origin + offset)
 
 func _spring_toward(current: float, velocity: float, target: float, omega: float, delta: float) -> Vector2:
 	var decay := exp(-omega * delta)

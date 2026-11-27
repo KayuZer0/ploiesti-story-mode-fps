@@ -8,7 +8,7 @@ const WEAPON_DEFINITIONS: Array[WeaponData] = [
 	preload("res://resources/weapons/shotgun.tres"),
 ]
 
-var PLAYER_WEAPONS: Array[StringName] = [&"rifle"]
+var PLAYER_WEAPONS: Array[StringName] = [&"rifle", &"pistol"]
 var RNG: RandomNumberGenerator = RandomNumberGenerator.new()
 var SoundCache: Dictionary = {}
 

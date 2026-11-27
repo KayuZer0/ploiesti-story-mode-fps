@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mesygpb5qmyv"
-path.s3tc="res://.godot/imported/mat0_r.jpg-d308c5b7a17b9efaaebbca5041951859.s3tc.ctex"
+uid="uid://da7kv17gefm6r"
+path.s3tc="res://.godot/imported/ak47_fps_0.png-6ce65fa3f4567b92ddc43d5e193404be.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "edea86c3752a7e942f7f6f94a65a4627"
+}
 
 [deps]
 
-source_file="res://models/angel_arms/mat0_r.jpg"
-dest_files=["res://.godot/imported/mat0_r.jpg-d308c5b7a17b9efaaebbca5041951859.s3tc.ctex"]
+source_file="res://models/ak47_fps/ak47_fps_0.png"
+dest_files=["res://.godot/imported/ak47_fps_0.png-6ce65fa3f4567b92ddc43d5e193404be.s3tc.ctex"]
 
 [params]
 

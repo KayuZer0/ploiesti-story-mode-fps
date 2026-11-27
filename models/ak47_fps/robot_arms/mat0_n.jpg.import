@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cubrsvlsespbf"
-path.s3tc="res://.godot/imported/hands_animations_1.png-10c13c9c95cab54e3bddd0138819175c.s3tc.ctex"
+uid="uid://p1ftg5h1i0q1"
+path.s3tc="res://.godot/imported/mat0_n.jpg-edbffef79951583a946451a23cd70aef.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "2c30a48b76619a04af62567e378cb057"
-}
 
 [deps]
 
-source_file="res://anims/fbx/hands_animations_1.png"
-dest_files=["res://.godot/imported/hands_animations_1.png-10c13c9c95cab54e3bddd0138819175c.s3tc.ctex"]
+source_file="res://models/ak47_fps/robot_arms/mat0_n.jpg"
+dest_files=["res://.godot/imported/mat0_n.jpg-edbffef79951583a946451a23cd70aef.s3tc.ctex"]
 
 [params]
 
@@ -29,8 +26,8 @@ compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=1
-roughness/src_normal="res://anims/fbx/hands_animations_1.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

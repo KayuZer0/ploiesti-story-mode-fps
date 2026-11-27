@@ -29,17 +29,3 @@ weapon_animations = {
 "reload_end": "Shotgun/reload_end",
 "reload_step": "Shotgun/reload_step"
 }
-arms_animations = {
-"draw": "Shotgun/arms_draw",
-"fire": "Shotgun/arms_fire",
-"idle": "Shotgun/arms_breathing",
-"reload_end": "Shotgun/arms_reload_end",
-"reload_start": "Shotgun/arms_reload_start",
-"reload_step": "Shotgun/arms_reload_step"
-}
-movement_animations = {
-"crouch_walk": "Shotgun/crouch_walk",
-"idle": "Shotgun/idle",
-"run": "Shotgun/run",
-"walk": "Shotgun/walk"
-}
