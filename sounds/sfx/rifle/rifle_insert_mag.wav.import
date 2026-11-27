@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bvdapbd35u2ii"
-path="res://.godot/imported/rifle_reload_1.wav-e8d0182ec65fe8d94f1ca3cf883bf841.sample"
+path="res://.godot/imported/rifle_insert_mag.wav-49505ed2bf154b22b28a8f3a62e0c7d3.sample"
 
 [deps]
 
-source_file="res://sounds/sfx/rifle/rifle_reload_1.wav"
-dest_files=["res://.godot/imported/rifle_reload_1.wav-e8d0182ec65fe8d94f1ca3cf883bf841.sample"]
+source_file="res://sounds/sfx/rifle/rifle_insert_mag.wav"
+dest_files=["res://.godot/imported/rifle_insert_mag.wav-49505ed2bf154b22b28a8f3a62e0c7d3.sample"]
 
 [params]
 

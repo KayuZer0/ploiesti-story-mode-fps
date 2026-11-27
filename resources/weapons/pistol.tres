@@ -22,9 +22,11 @@ vertical_spread = 3.0
 horizontal_spread = 4.0
 damage_range = Vector2i(10, 25)
 weapon_animations = {
-"empty": "Pistol/empty",
+"draw": "Pistol/draw",
 "fire": "Pistol/shoot",
 "idle": "Pistol/idle",
 "reload": "Pistol/reload",
-"reload_full": "Pistol/reload_full"
+"reload_full": "Pistol/reload_full",
+"run": "Pistol/run",
+"walk": "Pistol/walk"
 }

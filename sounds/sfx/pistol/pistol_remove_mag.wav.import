@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://nt6kj4g3p64a"
-path="res://.godot/imported/pistol_reload_1.wav-f73ed55cec95fc6e1c6a88c4c59be542.sample"
+path="res://.godot/imported/pistol_remove_mag.wav-1731f06769f19b2c25ec4a8f36399a96.sample"
 
 [deps]
 
-source_file="res://sounds/sfx/pistol/pistol_reload_1.wav"
-dest_files=["res://.godot/imported/pistol_reload_1.wav-f73ed55cec95fc6e1c6a88c4c59be542.sample"]
+source_file="res://sounds/sfx/pistol/pistol_remove_mag.wav"
+dest_files=["res://.godot/imported/pistol_remove_mag.wav-1731f06769f19b2c25ec4a8f36399a96.sample"]
 
 [params]
 

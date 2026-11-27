@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://models/pistol_fps/robot_arms/arms_robot.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://models/pistol_fps/robot_arms/mat0_c.jpg" id="2_color"]
+[ext_resource type="Texture2D" path="res://models/pistol_fps/robot_arms/mat0_s.jpg" id="3_specular"]
+[ext_resource type="Texture2D" path="res://models/pistol_fps/robot_arms/mat0_r.jpg" id="4_roughness"]
+[ext_resource type="Texture2D" path="res://models/pistol_fps/robot_arms/mat0_n.jpg" id="5_normal"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/base_color_texture = ExtResource("2_color")
+shader_parameter/specular_mask_texture = ExtResource("3_specular")
+shader_parameter/roughness_texture = ExtResource("4_roughness")
+shader_parameter/normal_texture = ExtResource("5_normal")
+shader_parameter/metallic = 1.0
+shader_parameter/normal_strength = 1.0

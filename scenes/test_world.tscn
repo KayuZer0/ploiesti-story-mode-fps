@@ -31,13 +31,14 @@ mesh = SubResource("BoxMesh_vcg8s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37387085, -0.20880127, 0.062561035)
 shape = SubResource("BoxShape3D_kyfjp")
 
-[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=993375258]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -6.8408775, 0, 0)
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=854989608]
+transform = Transform3D(7.5497894e-08, -0.99999994, 0, 0.99999994, 7.5497894e-08, 0, 0, 0, 1, -7.1982093, 6.2134595, 0)
 
-[node name="Floor" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1388413750]
+[node name="Floor" type="MeshInstance3D" parent="StaticBody3D2" unique_id=477061]
+transform = Transform3D(0.9997555, -0.02211016, 0, 0.02211016, 0.9997555, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("BoxMesh_vcg8s")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1928237067]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1699078219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37387085, -0.20880127, 0.062561035)
 shape = SubResource("BoxShape3D_kyfjp")
 
@@ -45,7 +46,7 @@ shape = SubResource("BoxShape3D_kyfjp")
 environment = SubResource("Environment_kyfjp")
 
 [node name="Player" parent="." unique_id=1670947966 instance=ExtResource("1_kyfjp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6953526, 0)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=135053696]
 

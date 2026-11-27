@@ -3,6 +3,7 @@
 [resource]
 resource_name = "Hands|AK_Run"
 length = 0.4908333460427689
+loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
